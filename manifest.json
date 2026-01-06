@@ -1,0 +1,26 @@
+{
+  "manifest_version": 3,
+  "name": "Hyperliquid No Restrict",
+  "version": "1.0.0",
+  "description": "Intercepts and modifies legalCheck responses from Hyperliquid API",
+  "permissions": [
+    "declarativeNetRequest",
+    "declarativeNetRequestWithHostAccess"
+  ],
+  "host_permissions": [
+    "https://api-ui.hyperliquid.xyz/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "run_at": "document_start"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["interceptor.js"],
+      "matches": ["<all_urls>"]
+    }
+  ]
+}
