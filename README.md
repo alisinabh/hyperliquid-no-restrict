@@ -1,28 +1,38 @@
 # Hyperliquid No Restrict
 
-A Chrome/Chromium extension that intercepts and modifies API requests/responses for the Hyperliquid platform.
+A Chrome/Chromium extension that intercepts and modifies API requests/responses for the
+[Hyperliquid.xyz](https://hyperliquid.xyz) platform.
 
 ## What It Does
 
-This extension automatically modifies specific API calls to bypass certain restrictions:
+This extension automatically modifies specific API calls to bypass IP based geolocation
+restrictions on [hyperliquid.xyz](https://hyperliquid.xyz) trading platform.
 
-1. **Legal Check Bypass** (`/info` endpoint)
-   - Intercepts requests with `type: "legalCheck"`
-   - Sets `ipAllowed: true` in the response
+## Supported Browsers
 
-2. **Frontend Flag Modification** (`/exchange` endpoint)
-   - Intercepts requests with `isFrontend: true`
-   - Changes it to `isFrontend: false` before sending
+| Browser  | Supported |
+| -------- | --------- |
+| Chrome   | ✅ Yes    |
+| Chromium | ✅ Yes    |
+| Edge     | ✅ Yes    |
+| Brave    | ✅ Yes    |
+| Firefox  | ❌ No     |
+| Safari   | ❌ No     |
 
 ## Installation
 
 ### Chrome/Chromium/Edge/Brave
 
 1. **Download or clone this repository**
+
+   Clone with git:
+
    ```bash
-   git clone <repository-url>
-   cd hyper-no-restrict
+   git clone https://github.com/alisinabh/hyperliquid-no-restrict
+   cd hyperliquid-no-restrict
    ```
+
+   Or [download as ZIP](https://github.com/alisinabh/hyperliquid-no-restrict/archive/refs/heads/main.zip) and extract it.
 
 2. **Open your browser's extension page**
    - Chrome: Navigate to `chrome://extensions/`
@@ -34,7 +44,7 @@ This extension automatically modifies specific API calls to bypass certain restr
 
 4. **Load the extension**
    - Click "Load unpacked"
-   - Select the `hyper-no-restrict` directory
+   - Select the `hyperliquid-no-restrict` directory
    - The extension will be installed and activated immediately
 
 5. **Verify installation**
@@ -45,64 +55,37 @@ This extension automatically modifies specific API calls to bypass certain restr
 
 Once installed, the extension works transparently in the background:
 
-- Navigate to any website that makes requests to `https://api-ui.hyperliquid.xyz`
+- Navigate to `https://app.hyperliquid.xyz` (You can use
+  [My referral code: FREEDOM4ALL](https://app.hyperliquid.xyz/join/FREEDOM4ALL)) if you like this
+  extension.
 - The extension will automatically intercept and modify relevant requests/responses
-- Open Developer Tools Console (F12) to see modification logs:
-  ```
-  [Hyperliquid No Restrict] Interceptor installed successfully
-  [Hyperliquid No Restrict] Modified /info legalCheck response
-  [Hyperliquid No Restrict] Modifying /exchange request: isFrontend true -> false
-  ```
 
-## Project Structure
-
-```
-hyper-no-restrict/
-├── manifest.json       # Extension configuration
-├── content.js         # Injection script (runs in isolated context)
-├── logger.js          # Logging utilities
-├── utils.js           # Request/response manipulation utilities
-└── interceptor.js     # Main interception logic with modifier map
-```
-
-## How It Works
-
-1. **Content Script Injection**: `content.js` runs at document start and injects the necessary scripts into the page context
-2. **Logger & Utils**: Helper modules provide logging and request/response manipulation functions
-3. **Fetch Interception**: `interceptor.js` overrides the native `fetch` function to intercept API calls
-4. **Modifier Map Pattern**: Each endpoint has its own modifier function that handles pre/post fetch transformations
-
-## Development
-
-### Adding New Modifiers
-
-To intercept a new endpoint, add an entry to the `MODIFIERS` object in `interceptor.js`:
-
-```javascript
-const MODIFIERS = {
-  "/your-endpoint": async (originalFetch, resource, config) => {
-    // Pre-work: modify request if needed
-    const requestBody = await parseRequestBody(resource, config);
-    
-    // Execute fetch
-    const response = await originalFetch(resource, config);
-    
-    // Post-work: modify response if needed
-    return response;
-  },
-};
-```
+Important: This extension **does NOT** send any of your data to any third-party services.
+It just modifies the requests/responses to hyperliquid API to remove restrictions.
 
 ### Reloading Changes
 
 After making code changes:
-1. Go to `chrome://extensions/`
+
+1. Go to `chrome://extensions/` (Chrome) or `edge://extensions/` (Edge)
 2. Find "Hyperliquid No Restrict"
 3. Click the reload icon (↻)
 
+## Donate
+
+If you find this extension useful, please consider supporting the developer by making a donation:
+
+- Ethereum/Arbitrum or any other EVM chain: `0x5331CFcE357d89F89B933cB0e345f473Ef523Ecb`
+- Or simply use my [Hyperliquid referral code: FREEDOM4ALL](https://app.hyperliquid.xyz/join/FREEDOM4ALL)
+
 ## Disclaimer
 
-This extension is a proof-of-concept for educational purposes. Use responsibly and at your own risk.
+This extension is provided for educational and research purposes only.
+You assume all risks associated with its use.
+
+The author and contributors are not responsible or liable for any actions taken by users, or for
+any resulting damages, losses, or consequences. You are solely responsible for complying with all
+applicable laws, regulations, and the terms of service of any platform you use.
 
 ## License
 

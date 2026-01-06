@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "Hyperliquid No Restrict",
   "version": "1.0.0",
-  "description": "Intercepts and modifies requests/responses for Hyperliquid API",
+  "description": "Free Hyperliquid.xyz from Geo Restriction",
   "host_permissions": ["https://api-ui.hyperliquid.xyz/*"],
   "content_scripts": [
     {
