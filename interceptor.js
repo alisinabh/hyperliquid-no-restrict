@@ -40,7 +40,7 @@
   const MODIFIERS = {
     /**
      * /info endpoint modifier
-     * Modifies legalCheck responses to set ipAllowed: true
+     * Modifies legalCheck responses to set restrictions: o
      */
     "/info": async (originalFetch, resource, config) => {
       const requestBody = await parseRequestBody(resource, config);
@@ -57,7 +57,7 @@
           // Modify the response to bypass IP restrictions
           const modifiedData = {
             ...originalData,
-            ipAllowed: true,
+            restrictions: "o",
           };
 
           log("Modified /info legalCheck response", modifiedData);
